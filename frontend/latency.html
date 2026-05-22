@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBSERVE.OPS - Latency Explorer</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Navigation Sidebar -->
+    <app-sidebar active-route="latency"></app-sidebar>
+
+    <!-- Main Workspace -->
+    <div class="main-content">
+      <div class="page-header">
+        <div class="page-title-group">
+          <h1>Latency Explorer</h1>
+          <p>Analyze response time distributions, percentiles, and active service delays</p>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <!-- Explorer Filter Controls -->
+        <div class="filter-bar">
+          <div class="control-group">
+            <label for="filter-window">Rolling Window</label>
+            <select id="filter-window" class="form-control">
+              <option value="60000">1 Minute</option>
+              <option value="300000" selected>5 Minutes</option>
+              <option value="900000">15 Minutes</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="filter-service">Microservice</label>
+            <select id="filter-service" class="form-control">
+              <option value="">All Services</option>
+              <!-- Populated via script -->
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="filter-endpoint">API Route</label>
+            <select id="filter-endpoint" class="form-control">
+              <option value="">All Endpoints</option>
+              <!-- Populated via script -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Latency Chart Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Latency Trend Timeline</span>
+            <div style="display: flex; gap: 1.5rem; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600;">
+              <div>ROLLING AVG: <span id="lbl-avg" style="color: var(--color-info);">-ms</span></div>
+              <div>ROLLING P95: <span id="lbl-p95" style="color: var(--color-warning);">-ms</span></div>
+              <div>ROLLING P99: <span id="lbl-p99" style="color: var(--color-danger);">-ms</span></div>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="canvas-latency-chart"></canvas>
+          </div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: 1rem; font-family: var(--font-mono);">
+            NOTE: Chart updates in real time. Hover over data nodes for discrete timestamp evaluations.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boot Scripts -->
+  <script type="module" src="./js/auth.js"></script>
+  <script type="module" src="./js/components.js"></script>
+  <script type="module" src="./js/pages/latency.js"></script>
+</body>
+</html>

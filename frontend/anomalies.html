@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBSERVE.OPS - Anomaly Feed</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    @keyframes flash {
+      from { opacity: 1; box-shadow: 0 0 4px rgba(248, 81, 73, 0.4); }
+      to { opacity: 0.4; box-shadow: 0 0 1px rgba(248, 81, 73, 0.1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar navigation -->
+    <app-sidebar active-route="anomalies"></app-sidebar>
+
+    <!-- Main Workspace -->
+    <div class="main-content">
+      <div class="page-header">
+        <div class="page-title-group">
+          <h1>Anomaly Feed</h1>
+          <p>Real-time algorithmic detection logs of latency, error rate, and throughput anomalies</p>
+        </div>
+        <div>
+          <!-- Injectable Manual Trigger -->
+          <button id="btn-inject-anomaly" class="btn btn-danger" style="font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem;">
+            <span>🚨</span> Inject Simulated Anomaly
+          </button>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <!-- Feed Filter Controls -->
+        <div class="filter-bar">
+          <div class="control-group">
+            <label for="select-severity">Alert Severity</label>
+            <select id="select-severity" class="form-control">
+              <option value="">All Severities</option>
+              <option value="critical">Critical</option>
+              <option value="warning">Warning</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="select-status">Alert Status</label>
+            <select id="select-status" class="form-control">
+              <option value="">All Statuses</option>
+              <option value="active">Active Alerts Only</option>
+              <option value="resolved">Resolved Alerts Only</option>
+            </select>
+          </div>
+
+          <div style="margin-left: auto; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
+            ANOMALIES RECORDED: <span id="val-anomaly-count" style="color: var(--text-primary); font-weight: bold;">0</span>
+          </div>
+        </div>
+
+        <!-- Anomaly Cards Container -->
+        <div id="anomalies-feed-body" class="anomaly-list" style="max-height: calc(100vh - 280px); overflow-y: auto;">
+          <!-- Dynamically populated cards -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boot scripts -->
+  <script type="module" src="./js/auth.js"></script>
+  <script type="module" src="./js/components.js"></script>
+  <script type="module" src="./js/pages/anomalies.js"></script>
+</body>
+</html>

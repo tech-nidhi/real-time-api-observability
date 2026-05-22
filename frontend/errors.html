@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBSERVE.OPS - Error Analysis</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar component -->
+    <app-sidebar active-route="errors"></app-sidebar>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="page-header">
+        <div class="page-title-group">
+          <h1>Error Analysis</h1>
+          <p>Diagnose HTTP status distribution, error volumes, and failing backend paths</p>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <!-- Top Half Graphs Grid -->
+        <div class="grid-2">
+          <!-- Error Rate Timeline Line Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Error rate timeline (%)</span>
+              <div style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--color-danger);">
+                5M AVG RATE: <span id="lbl-err-rate">0%</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="canvas-error-timeline"></canvas>
+            </div>
+          </div>
+
+          <!-- HTTP status code breakdown Pie/Doughnut -->
+          <div class="panel" style="display: flex; flex-direction: column;">
+            <div class="panel-header">
+              <span class="panel-title">HTTP Status Code Distribution</span>
+            </div>
+            <div class="chart-container" style="flex: 1; padding: 1rem; display: flex; align-items: center; justify-content: center;">
+              <canvas id="canvas-error-status-breakdown"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Grid Detail lists -->
+        <div class="grid-2" style="margin-top: 1rem;">
+          <!-- Top Failing Endpoints -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Top Failing API Endpoints (Last 5m)</span>
+            </div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Endpoint Path</th>
+                    <th>Method</th>
+                    <th>Service</th>
+                    <th>Failures</th>
+                    <th>Failure Rate</th>
+                  </tr>
+                </thead>
+                <tbody id="failing-endpoints-tbody">
+                  <!-- Dynamically populated rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Error Logs Feed -->
+          <div class="panel" style="display: flex; flex-direction: column; max-height: 450px;">
+            <div class="panel-header">
+              <span class="panel-title">Recent Exception Log Feed</span>
+            </div>
+            <div id="error-logs-feed" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem;">
+              <!-- Dynamic entries -->
+              <div style="color: var(--text-muted); font-family: var(--font-mono); font-size: 0.85rem; text-align: center; padding-top: 3rem;">
+                No error events in recent stream buffer.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boot scripts -->
+  <script type="module" src="./js/auth.js"></script>
+  <script type="module" src="./js/components.js"></script>
+  <script type="module" src="./js/pages/errors.js"></script>
+</body>
+</html>

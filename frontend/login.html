@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBSERVE.OPS - Login</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    body {
+      background: radial-gradient(circle at center, #0e121a 0%, #05070a 100%);
+    }
+  </style>
+</head>
+<body class="auth-page">
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">⚡ OBSERVE.OPS</div>
+      <div class="auth-subtitle">TELEMETRY ACCESS PORTAL</div>
+    </div>
+
+    <div class="auth-error" id="error-message"></div>
+
+    <form class="auth-form" id="login-form">
+      <div class="control-group">
+        <label for="username">Operator Username</label>
+        <input type="text" id="username" class="form-control" placeholder="Enter operator ID" autocomplete="off" required value="admin">
+      </div>
+      <div class="control-group">
+        <label for="password">Security Credentials</label>
+        <input type="password" id="password" class="form-control" placeholder="••••••••" required value="admin">
+      </div>
+      
+      <div style="font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: 0.25rem;">
+        HINT: Use <strong style="color: var(--text-secondary);">admin / admin</strong> to authenticate.
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem; padding: 0.75rem;">
+        Authenticate Operator
+      </button>
+    </form>
+
+    <!-- Simulated Ops Terminal Boot Sequence -->
+    <div class="terminal-boot" id="terminal-boot">
+      <div style="color: var(--color-info);">[SYSTEM] INITIALIZING OPERATOR HANDSHAKE...</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { loginUser } from './js/auth.js';
+
+    const loginForm = document.getElementById('login-form');
+    const errorMessage = document.getElementById('error-message');
+    const terminal = document.getElementById('terminal-boot');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+
+    // Simulate system boot-up diagnostic logs
+    const bootLogs = [
+      "Connecting to telemetry core...",
+      "Status: SECURE - TLS 1.3",
+      "Resolving dns: core.observe.local",
+      "Syncing telemetry caches... DONE",
+      "System healthy. Awaiting credentials..."
+    ];
+
+    let logIndex = 0;
+    function printNextLog() {
+      if (logIndex < bootLogs.length) {
+        const div = document.createElement('div');
+        div.textContent = `[BOOT] ${bootLogs[logIndex]}`;
+        terminal.appendChild(div);
+        terminal.scrollTop = terminal.scrollHeight;
+        logIndex++;
+        setTimeout(printNextLog, 800 + Math.random() * 600);
+      }
+    }
+    setTimeout(printNextLog, 500);
+
+    // Form submission
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorMessage.style.display = 'none';
+
+      const username = usernameInput.value;
+      const password = passwordInput.value;
+
+      const div = document.createElement('div');
+      div.textContent = `[AUTH] Verifying credentials for '${username}'...`;
+      div.style.color = 'var(--text-secondary)';
+      terminal.appendChild(div);
+      terminal.scrollTop = terminal.scrollHeight;
+
+      setTimeout(() => {
+        const result = loginUser(username, password);
+        if (result.success) {
+          const successDiv = document.createElement('div');
+          successDiv.textContent = `[AUTH] Signature verified. Access GRANTED.`;
+          successDiv.style.color = 'var(--color-success)';
+          terminal.appendChild(successDiv);
+          terminal.scrollTop = terminal.scrollHeight;
+
+          // Redirect after 500ms to show the terminal feedback
+          setTimeout(() => {
+            window.location.href = './index.html';
+          }, 600);
+        } else {
+          const failDiv = document.createElement('div');
+          failDiv.textContent = `[AUTH] ERROR: Signature check failed.`;
+          failDiv.style.color = 'var(--color-danger)';
+          terminal.appendChild(failDiv);
+          terminal.scrollTop = terminal.scrollHeight;
+
+          errorMessage.textContent = result.error;
+          errorMessage.style.display = 'block';
+        }
+      }, 700);
+    });
+  </script>
+</body>
+</html>

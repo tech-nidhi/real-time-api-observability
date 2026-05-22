@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBSERVE.OPS - Overview</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Navigation Sidebar Component -->
+    <app-sidebar active-route="overview"></app-sidebar>
+
+    <!-- Main Workspace -->
+    <div class="main-content">
+      <div class="page-header">
+        <div class="page-title-group">
+          <h1>System Overview</h1>
+          <p>Real-time system operations diagnostics feed and core metrics</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div id="connection-status" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem;">
+            <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background-color: var(--color-success);"></span>
+            CONNECTED
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <!-- Live System Status Banner Component -->
+        <status-banner style="margin-bottom: 2rem; display: block;"></status-banner>
+
+        <!-- Metrics Dashboard Cards -->
+        <div class="grid-4">
+          <!-- Metric 1: Request Load -->
+          <div class="panel metric-card">
+            <div class="panel-title">Total Requests (1m)</div>
+            <div class="metric-value" id="metric-requests">-</div>
+            <div class="metric-meta">
+              <span class="trend-badge trend-neutral" id="trend-requests">0%</span>
+              <span style="color: var(--text-muted); font-size: 0.75rem;">vs baseline</span>
+            </div>
+            <div class="sparkline-container" style="margin-top: 1rem;">
+              <canvas id="canvas-sparkline-requests"></canvas>
+            </div>
+          </div>
+
+          <!-- Metric 2: Average Latency -->
+          <div class="panel metric-card">
+            <div class="panel-title">Avg Latency (1m)</div>
+            <div class="metric-value" id="metric-latency">-<span style="font-size: 1rem; color: var(--text-secondary); font-weight: normal;">ms</span></div>
+            <div class="metric-meta">
+              <span class="trend-badge trend-neutral" id="trend-latency">0%</span>
+              <span style="color: var(--text-muted); font-size: 0.75rem;">vs baseline</span>
+            </div>
+            <div class="sparkline-container" style="margin-top: 1rem;">
+              <canvas id="canvas-sparkline-latency"></canvas>
+            </div>
+          </div>
+
+          <!-- Metric 3: Error Ratio -->
+          <div class="panel metric-card">
+            <div class="panel-title">Error Rate (1m)</div>
+            <div class="metric-value" id="metric-errors">-%</div>
+            <div class="metric-meta">
+              <span class="trend-badge trend-neutral" id="trend-errors">0%</span>
+              <span style="color: var(--text-muted); font-size: 0.75rem;">vs baseline</span>
+            </div>
+            <div class="sparkline-container" style="margin-top: 1rem;">
+              <canvas id="canvas-sparkline-errors"></canvas>
+            </div>
+          </div>
+
+          <!-- Metric 4: Throughput (RPS) -->
+          <div class="panel metric-card">
+            <div class="panel-title">System Throughput</div>
+            <div class="metric-value" id="metric-rps">-<span style="font-size: 1rem; color: var(--text-secondary); font-weight: normal;">req/s</span></div>
+            <div class="metric-meta">
+              <span class="trend-badge trend-neutral" id="trend-rps">0%</span>
+              <span style="color: var(--text-muted); font-size: 0.75rem;">vs baseline</span>
+            </div>
+            <div class="sparkline-container" style="margin-top: 1rem;">
+              <canvas id="canvas-sparkline-rps"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower Grid: Anomalies and Service Grid -->
+        <div class="grid-2">
+          <!-- Active Anomalies Panel -->
+          <div class="panel" style="display: flex; flex-direction: column;">
+            <div class="panel-header">
+              <span class="panel-title">Active Anomalies</span>
+              <a href="./anomalies.html" class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; text-decoration: none;">View Feed</a>
+            </div>
+            <div id="anomalies-list" class="anomaly-list" style="flex: 1; min-height: 250px;">
+              <!-- Dynamic content -->
+              <div style="color: var(--text-muted); font-family: var(--font-mono); font-size: 0.85rem; text-align: center; padding-top: 3rem;">
+                No anomalies detected in the current window.
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Map Status Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Service Health Matrix</span>
+              <a href="./endpoints.html" class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; text-decoration: none;">All Endpoints</a>
+            </div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Service Cluster</th>
+                    <th>Req Count</th>
+                    <th>Avg Latency</th>
+                    <th>Error Rate</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="services-grid-body">
+                  <!-- Dynamic content -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boot Scripts -->
+  <script type="module" src="./js/auth.js"></script>
+  <script type="module" src="./js/components.js"></script>
+  <script type="module" src="./js/pages/index.js"></script>
+</body>
+</html>

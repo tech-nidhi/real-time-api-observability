@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBSERVE.OPS - Endpoint Stats</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar navigation -->
+    <app-sidebar active-route="endpoints"></app-sidebar>
+
+    <!-- Main Workspace -->
+    <div class="main-content">
+      <div class="page-header">
+        <div class="page-title-group">
+          <h1>Endpoint Stats</h1>
+          <p>Compute performance and throughput metrics detailed down to discrete REST endpoints</p>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <!-- Search & Filter Area -->
+        <div class="filter-bar">
+          <div class="control-group">
+            <label for="input-search">Filter Route Paths</label>
+            <input type="text" id="input-search" class="form-control" placeholder="Search endpoint path (e.g. /users)..." autocomplete="off">
+          </div>
+
+          <div class="control-group">
+            <label for="select-service">Microservice</label>
+            <select id="select-service" class="form-control">
+              <option value="">All Services</option>
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div style="margin-left: auto; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
+            UNIQUE ENDPOINTS: <span id="val-endpoint-count" style="color: var(--text-primary); font-weight: bold;">0</span>
+          </div>
+        </div>
+
+        <!-- Endpoints Grid Panel -->
+        <div class="panel">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort-key="endpoint">Endpoint Path</th>
+                  <th style="width: 100px;">Method</th>
+                  <th class="sortable" data-sort-key="service">Microservice</th>
+                  <th class="sortable sort-desc" data-sort-key="requests" style="width: 140px;">Requests</th>
+                  <th class="sortable" data-sort-key="latency" style="width: 140px;">Avg Latency</th>
+                  <th class="sortable" data-sort-key="errors" style="width: 140px;">Error Rate</th>
+                  <th style="width: 150px;">Last Seen</th>
+                </tr>
+              </thead>
+              <tbody id="endpoints-grid-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boot scripts -->
+  <script type="module" src="./js/auth.js"></script>
+  <script type="module" src="./js/components.js"></script>
+  <script type="module" src="./js/pages/endpoints.js"></script>
+</body>
+</html>

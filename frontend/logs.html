@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBSERVE.OPS - Event Stream</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar navigation -->
+    <app-sidebar active-route="logs"></app-sidebar>
+
+    <!-- Main Workspace -->
+    <div class="main-content">
+      <div class="page-header">
+        <div class="page-title-group">
+          <h1>Event Stream</h1>
+          <p>Examine raw structured JSON telemetry packets ingested directly from microservice clusters</p>
+        </div>
+        <div>
+          <!-- Pause / Resume Stream control -->
+          <button id="btn-stream-toggle" class="btn btn-primary" style="font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;">
+            <span id="stream-toggle-icon">⏸</span>
+            <span id="stream-toggle-text">Pause Feed</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <!-- Log Filtering panel -->
+        <div class="filter-bar">
+          <div class="control-group">
+            <label for="select-status-class">Status Class</label>
+            <select id="select-status-class" class="form-control">
+              <option value="">All Codes</option>
+              <option value="2xx">2xx Success</option>
+              <option value="3xx">3xx Redirect</option>
+              <option value="4xx">4xx Client Err</option>
+              <option value="5xx">5xx Server Err</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="select-service">Microservice</label>
+            <select id="select-service" class="form-control">
+              <option value="">All Services</option>
+              <!-- Dynamic options -->
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="select-endpoint">API Route</label>
+            <select id="select-endpoint" class="form-control">
+              <option value="">All Endpoints</option>
+              <!-- Dynamic options -->
+            </select>
+          </div>
+
+          <div style="margin-left: auto; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
+            INGESTION BUFFER: <span id="val-buffer-count" style="color: var(--text-primary); font-weight: bold;">0</span> EVENTS
+          </div>
+        </div>
+
+        <!-- Terminal Log Output Area -->
+        <div id="logs-window" class="log-window">
+          <!-- Live scroll feed contents -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boot scripts -->
+  <script type="module" src="./js/auth.js"></script>
+  <script type="module" src="./js/components.js"></script>
+  <script type="module" src="./js/pages/logs.js"></script>
+</body>
+</html>
