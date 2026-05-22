@@ -6,14 +6,15 @@ A production-style monitoring dashboard that simulates a real-time API observabi
 
 ```mermaid
 graph TD
+
     %% Frontend Layer
-    subgraph Frontend [Frontend Dashboard (Port 3000)]
+    subgraph Frontend ["Frontend Dashboard - Port 3000"]
         UI[Multi-page Dashboard]
         Store[Telemetry Store / Mock Fallback]
     end
 
     %% API Layer
-    subgraph BusinessAPI [FastAPI Business Service (Port 8000)]
+    subgraph BusinessAPI ["FastAPI Business Service - Port 8000"]
         App[Business App]
         MW[Telemetry Middleware]
         KP[aiokafka Producer]
@@ -21,19 +22,19 @@ graph TD
     end
 
     %% Streaming Layer
-    subgraph Streaming [Message & Processing Backbone]
+    subgraph Streaming ["Message & Processing Backbone"]
         ZK[Zookeeper]
         Kafka[Kafka Broker]
         Spark[PySpark Structured Streaming]
     end
 
     %% Storage Layer
-    subgraph Database [Postgres Metrics DB (Port 5432)]
+    subgraph Database ["Postgres Metrics DB - Port 5432"]
         PG[(PostgreSQL DB)]
     end
 
     %% Monitoring API Layer
-    subgraph MonitoringAPI [FastAPI Metrics Service (Port 8001)]
+    subgraph MonitoringAPI ["FastAPI Metrics Service - Port 8001"]
         MetricsApp[Metrics App]
     end
 
